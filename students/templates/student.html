@@ -1,0 +1,48 @@
+<html>
+    <head>
+        <title>
+            Student management system
+        </title>
+    </head>
+    <body>
+        <h1>Student management system</h1>
+        {% for student in students %}
+        <div>
+            <h2>Name:{{student.name}}</h2>
+            <p>Age:{{student.age}}</p>
+            <p>Email:{{student.email}}</p>
+            <p>Address:{{student.address}}</p>
+            <p>Grade:{{student.grade}}</p>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="stdid" value="{{ student.id }}">
+                <button type="submit" name="action" value="delete">Delete</button>
+                <button type="submit" name="action" value="update_form">Update</button>
+            </form>
+            
+            
+        </div>
+        {% endfor %}
+        {% if edit_student %}
+        <form method="post">      
+            {% csrf_token %}
+            <input type="hidden" name="stdid" value="{{ edit_student.id }}">   
+
+            Name:<input type="text" name="name" value="{{ edit_student.name }}">
+            <br>
+            Age:<input type="number" name="age"  value="{{ edit_student.age }}">
+            <br>
+            Email:<input type="email" name="email"  value="{{ edit_student.email }}">
+            <br>
+            Address:<input type="text" name="address"  value="{{ edit_student.address }}">
+            <br>
+            Grade:<input type="text" name="grade"  value="{{ edit_student.grade }}">
+            <br>
+            <button type="submit" name="action" value="update">Save update</button>
+            
+
+        </form>
+        {% endif %}
+       
+    </body>
+</html>
